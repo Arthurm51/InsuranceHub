@@ -35,3 +35,6 @@ playwright/.cache/
 
 # Logs
 *.log
+
+# Docs
+_scratch/

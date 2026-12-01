@@ -1,0 +1,63 @@
+name: ❓ Dúvida para o PO
+description: Ambiguidade, lacuna ou contradição encontrada nos requisitos
+title: "[DÚVIDA] "
+labels: ["duvida-po"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use este formulário para registrar um achado da revisão de requisitos que precisa de decisão do Product Owner.
+
+  - type: input
+    id: requisito
+    attributes:
+      label: Requisito
+      description: ID da regra de negócio e/ou história de usuário.
+      placeholder: RN-03, US-07
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de achado
+      options:
+        - Ambiguidade — admite mais de uma interpretação
+        - Lacuna — comportamento não definido
+        - Contradição — conflita com outro requisito ou documento
+        - Não testável — sem resultado esperado objetivo
+    validations:
+      required: true
+
+  - type: textarea
+    id: trecho
+    attributes:
+      label: Trecho em questão
+      description: Citação exata do documento.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: duvida
+    attributes:
+      label: Dúvida
+      description: O que precisa ser esclarecido.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto se não for esclarecido
+      description: Qual teste fica impossível, ambíguo ou com resultado esperado inventado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sugestão de resposta
+      description: O que você entende que deveria ser, se tiver uma proposta.
+    validations:
+      required: false
