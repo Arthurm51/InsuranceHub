@@ -34,6 +34,19 @@ Todas as respostas de erro seguem o formato:
 - Menor de 18 → `422 UNDERAGE_CUSTOMER`
 - Senha é armazenada com hash BCrypt (nunca em texto puro).
 - Todo cliente cadastrado recebe perfil `CUSTOMER`. O perfil `ADMIN` só existe via carga inicial.
+- A conta fica ativa imediatamente após o cadastro.
+
+### Comportamento da tela
+
+- **Validação:** feita pela API no envio do formulário. Não há validação durante a digitação. Erros de validação aparecem na lista de erros do formulário, um item por campo inválido. (#25)
+- **Tamanho dos campos:** nome e senha não bloqueiam a digitação além do limite; o valor é recusado no envio com `400 VALIDATION_ERROR`. (#25)
+- **CPF:** sem máscara, limitado a 11 caracteres na tela, com a dica "Só números". A tela não remove pontuação: o valor é enviado como digitado e recusado pela API se não tiver 11 dígitos numéricos válidos. (#24)
+- **Após o cadastro:** a tela exibe "Conta criada. Entre com seu e-mail e senha." e volta para a aba de login, sem login automático. (#26)
+
+### Fora do escopo
+
+- E-mail de confirmação de cadastro. (#26)
+- Campos de confirmação de e-mail e de senha. (#27)
 
 ## RN-02 — Autenticação
 
