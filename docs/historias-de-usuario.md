@@ -18,12 +18,15 @@ Backlog do produto. Critérios de aceite referenciam as regras em [regras-de-neg
 - CA2: CPF inválido, e-mail inválido, senha fraca ou campos faltando retornam 400 com a lista de campos. (RN-01)
 - CA3: CPF ou e-mail repetido retorna 409. (RN-01)
 - CA4: menor de 18 anos retorna 422. (RN-01)
+- CA5: após o cadastro, a tela exibe "Conta criada. Entre com seu e-mail e senha." e volta para a aba de login; a conta já pode entrar, sem confirmação por e-mail. (RN-01)
 
 ### US-02 Login
 **Como** cliente **quero** entrar com e-mail e senha **para** acessar minha carteira.
 - CA1: credenciais válidas retornam token e expiração. (RN-02)
 - CA2: credenciais inválidas retornam 401 sem revelar qual campo está errado. (RN-02)
 - CA3: 5 erros seguidos bloqueiam a conta por 15 min. (RN-02)
+- CA4: com a conta bloqueada, o login com credenciais válidas retorna 423 `ACCOUNT_LOCKED`. (RN-02)
+- CA5: após os 15 minutos de bloqueio, o login com credenciais válidas volta a funcionar e o contador de tentativas é zerado. (RN-02)
 
 ## Épico 2 — Cotação e contratação
 
